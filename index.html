@@ -92,7 +92,7 @@
                 background: #ffffff !important;
                 color: #0f172a !important;
             }
-            header, main, footer, #projectModal, #toast, .no-print {
+            header, main, footer, #projectModal, #imagePreviewModal, #toast, .no-print {
                 display: none !important;
             }
             #resumeModal {
@@ -460,7 +460,7 @@
                             Data Analytics Projects
                         </h2>
                         <p class="text-slate-600 dark:text-slate-400 mt-2 text-sm sm:text-base max-w-2xl">
-                            Explore all 13 projects organized by Technology &amp; Tool across Excel, Power BI, MySQL, and Python.
+                            Explore all 13 projects with topic-wise dashboard screenshots, SQL queries &amp; Python visuals across Excel, Power BI, MySQL, and Python.
                         </p>
                     </div>
                     <button type="button" onclick="openAddProjectModal()" class="self-start sm:self-auto px-5 py-3 rounded-xl bg-primary-600 hover:bg-primary-700 text-white font-semibold text-sm shadow-md shadow-primary-600/20 transition flex items-center gap-2 shrink-0">
@@ -499,7 +499,7 @@
                 </div>
 
                 <!-- Cards View Container -->
-                <div id="projectsCardsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div id="projectsCardsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     <!-- Project cards rendered dynamically -->
                 </div>
 
@@ -508,7 +508,8 @@
                     <table class="w-full text-left border-collapse text-sm">
                         <thead>
                             <tr class="bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 border-b border-slate-200 dark:border-slate-700 text-xs uppercase tracking-wider">
-                                <th class="py-3.5 px-4 font-bold w-16">No.</th>
+                                <th class="py-3.5 px-4 font-bold w-14">No.</th>
+                                <th class="py-3.5 px-4 font-bold w-24">Photo</th>
                                 <th class="py-3.5 px-4 font-bold">Project Name</th>
                                 <th class="py-3.5 px-4 font-bold">Technology / Tool</th>
                                 <th class="py-3.5 px-4 font-bold text-right">Action</th>
@@ -873,43 +874,97 @@
         </div>
     </div>
 
-    <!-- ==================== ADD / EDIT PROJECT MODAL ==================== -->
-    <div id="projectModal" onclick="if(event.target === this) closeProjectModal()" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm">
-        <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+    <!-- ==================== ADD / EDIT PROJECT & PHOTO MODAL ==================== -->
+    <div id="projectModal" onclick="if(event.target === this) closeProjectModal()" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm overflow-y-auto">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-lg w-full border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden my-auto">
             <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
                 <h3 id="modalTitle" class="text-lg font-bold text-slate-900 dark:text-white">Add New Project</h3>
                 <button type="button" onclick="closeProjectModal()" class="p-2 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
-            <form id="projectForm" class="p-6 space-y-4 text-sm">
+            <form id="projectForm" class="p-6 space-y-4 text-sm max-h-[82vh] overflow-y-auto">
                 <input type="hidden" id="editProjectId">
                 <div>
                     <label for="projName" class="block font-medium text-slate-700 dark:text-slate-300 mb-1.5">Project Name *</label>
                     <input type="text" id="projName" required placeholder="e.g., Retail Sales Analysis" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white outline-none focus:ring-2 focus:ring-primary-500">
                 </div>
-                <div>
-                    <label for="projCategory" class="block font-medium text-slate-700 dark:text-slate-300 mb-1.5">Primary Category *</label>
-                    <select id="projCategory" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white outline-none focus:ring-2 focus:ring-primary-500">
-                        <option value="Excel">Excel</option>
-                        <option value="Power BI">Power BI</option>
-                        <option value="MySQL">MySQL</option>
-                        <option value="Python">Python</option>
-                    </select>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="projCategory" class="block font-medium text-slate-700 dark:text-slate-300 mb-1.5">Primary Category *</label>
+                        <select id="projCategory" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white outline-none focus:ring-2 focus:ring-primary-500">
+                            <option value="Excel">Excel</option>
+                            <option value="Power BI">Power BI</option>
+                            <option value="MySQL">MySQL</option>
+                            <option value="Python">Python</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="projTech" class="block font-medium text-slate-700 dark:text-slate-300 mb-1.5">Technology / Tool *</label>
+                        <input type="text" id="projTech" required placeholder="e.g., Python (Pandas)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white outline-none focus:ring-2 focus:ring-primary-500">
+                    </div>
                 </div>
-                <div>
-                    <label for="projTech" class="block font-medium text-slate-700 dark:text-slate-300 mb-1.5">Technology / Tool Label *</label>
-                    <input type="text" id="projTech" required placeholder="e.g., Python (Pandas), Power BI, or MySQL" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white outline-none focus:ring-2 focus:ring-primary-500">
+
+                <!-- Project Photo / Dashboard Screenshot Upload Section -->
+                <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <label class="font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
+                            <i class="fa-solid fa-image text-primary-600"></i>
+                            Project Dashboard Screenshot
+                        </label>
+                        <button type="button" id="removePhotoBtn" onclick="clearProjectImage()" class="hidden text-xs font-semibold text-rose-600 hover:underline">
+                            Reset Default
+                        </button>
+                    </div>
+
+                    <!-- Live Image Preview Box -->
+                    <div id="imagePreviewWrapper" class="hidden relative rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-900 h-40">
+                        <img id="projImagePreview" src="" alt="Project Preview" class="w-full h-full object-cover">
+                    </div>
+
+                    <!-- File Upload Button -->
+                    <div>
+                        <label for="projImageFile" class="cursor-pointer w-full py-2.5 px-3 rounded-xl border-2 border-dashed border-primary-300 dark:border-primary-700/70 hover:border-primary-500 bg-white dark:bg-slate-900 text-primary-600 dark:text-primary-400 font-semibold text-xs flex items-center justify-center gap-2 transition">
+                            <i class="fa-solid fa-cloud-arrow-up text-sm"></i>
+                            Replace with Your Screenshot (JPG, PNG, WebP)
+                        </label>
+                        <input type="file" id="projImageFile" accept="image/*" class="hidden">
+                    </div>
+
+                    <!-- Or Image URL -->
+                    <div>
+                        <input type="url" id="projImageUrl" placeholder="Or paste Image URL (https://...)" class="w-full px-3 py-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs text-slate-900 dark:text-white outline-none focus:ring-2 focus:ring-primary-500">
+                    </div>
                 </div>
+
                 <div>
                     <label for="projLink" class="block font-medium text-slate-700 dark:text-slate-300 mb-1.5">Project Link (GitHub / Google Drive)</label>
                     <input type="url" id="projLink" placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white outline-none focus:ring-2 focus:ring-primary-500">
                 </div>
+
                 <div class="pt-2 flex justify-end gap-2">
                     <button type="button" onclick="closeProjectModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium">Cancel</button>
                     <button type="submit" class="px-5 py-2.5 rounded-xl bg-primary-600 hover:bg-primary-700 text-white font-semibold">Save Project</button>
                 </div>
             </form>
+        </div>
+    </div>
+
+    <!-- ==================== FULL-SCREEN IMAGE LIGHTBOX MODAL ==================== -->
+    <div id="imagePreviewModal" onclick="if(event.target === this) closeImageLightbox()" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-sm">
+        <div class="relative max-w-4xl w-full bg-white dark:bg-slate-900 rounded-2xl overflow-hidden shadow-2xl border border-slate-700">
+            <div class="px-5 py-3.5 bg-slate-900 text-white flex items-center justify-between gap-3">
+                <div>
+                    <h4 id="lightboxTitle" class="font-bold text-sm sm:text-base">Project Screenshot</h4>
+                    <p id="lightboxTech" class="text-xs text-slate-400">Technology</p>
+                </div>
+                <button type="button" onclick="closeImageLightbox()" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition">
+                    <i class="fa-solid fa-xmark text-base"></i>
+                </button>
+            </div>
+            <div class="bg-slate-950 flex items-center justify-center max-h-[78vh] overflow-auto">
+                <img id="lightboxImg" src="" alt="Full Project Screenshot" class="max-w-full max-h-[78vh] object-contain">
+            </div>
         </div>
     </div>
 
@@ -1067,12 +1122,651 @@
                 .replace(/'/g, '&#39;');
         }
 
-        // 9. Data Analytics Projects (All 13 Projects)
-        const STORAGE_KEY = 'vipin_portfolio_projects_v4';
+        // 8.5 High-Resolution Topic-Wise Dashboard Screenshot Generator (HTML5 Canvas -> Crisp PNG Data URL)
+        function generateTopicDashboardImage(projectId) {
+            const canvas = document.createElement('canvas');
+            canvas.width = 960;
+            canvas.height = 540;
+            const ctx = canvas.getContext('2d');
+
+            // Helper functions for crisp UI drawing
+            function roundRect(x, y, w, h, r, fill, stroke) {
+                ctx.beginPath();
+                ctx.moveTo(x + r, y);
+                ctx.arcTo(x + w, y, x + w, y + h, r);
+                ctx.arcTo(x + w, y + h, x, y + h, r);
+                ctx.arcTo(x, y + h, x, y, r);
+                ctx.arcTo(x, y, x + w, y, r);
+                ctx.closePath();
+                if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+                if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 1.5; ctx.stroke(); }
+            }
+
+            function drawText(text, x, y, font, color, align = 'left') {
+                ctx.font = font;
+                ctx.fillStyle = color;
+                ctx.textAlign = align;
+                ctx.fillText(text, x, y);
+            }
+
+            function drawBarChart(x, y, w, h, values, labels, barColors, isDark) {
+                const maxVal = Math.max(...values) * 1.18;
+                const gridColor = isDark ? 'rgba(148,163,184,0.16)' : '#e2e8f0';
+                const labelColor = isDark ? '#94a3b8' : '#64748b';
+                for (let i = 0; i <= 4; i++) {
+                    const gy = y + h - (h * i / 4);
+                    ctx.strokeStyle = gridColor;
+                    ctx.lineWidth = 1;
+                    ctx.beginPath();
+                    ctx.moveTo(x, gy);
+                    ctx.lineTo(x + w, gy);
+                    ctx.stroke();
+                }
+                const step = w / values.length;
+                const bw = step * 0.52;
+                values.forEach((v, idx) => {
+                    const bh = (v / maxVal) * h;
+                    const bx = x + idx * step + (step - bw) / 2;
+                    const by = y + h - bh;
+                    const color = Array.isArray(barColors) ? barColors[idx % barColors.length] : barColors;
+                    roundRect(bx, by, bw, bh, 5, color);
+                    if (labels[idx]) {
+                        drawText(labels[idx], bx + bw / 2, y + h + 18, '600 11px Inter, sans-serif', labelColor, 'center');
+                    }
+                });
+            }
+
+            function drawLineChart(x, y, w, h, points, lineColor, fillAlpha, isDark) {
+                const maxVal = Math.max(...points) * 1.15;
+                const minVal = Math.min(...points) * 0.85;
+                const range = (maxVal - minVal) || 1;
+                const gridColor = isDark ? 'rgba(148,163,184,0.15)' : '#e2e8f0';
+                for (let i = 0; i <= 3; i++) {
+                    const gy = y + (h * i / 3);
+                    ctx.strokeStyle = gridColor;
+                    ctx.beginPath();
+                    ctx.moveTo(x, gy);
+                    ctx.lineTo(x + w, gy);
+                    ctx.stroke();
+                }
+                const coords = points.map((p, i) => ({
+                    px: x + (i / (points.length - 1)) * w,
+                    py: y + h - ((p - minVal) / range) * h
+                }));
+
+                // Area fill
+                ctx.beginPath();
+                ctx.moveTo(coords[0].px, y + h);
+                coords.forEach(c => ctx.lineTo(c.px, c.py));
+                ctx.lineTo(coords[coords.length - 1].px, y + h);
+                ctx.closePath();
+                ctx.fillStyle = fillAlpha;
+                ctx.fill();
+
+                // Stroke line
+                ctx.beginPath();
+                coords.forEach((c, i) => i === 0 ? ctx.moveTo(c.px, c.py) : ctx.lineTo(c.px, c.py));
+                ctx.strokeStyle = lineColor;
+                ctx.lineWidth = 3;
+                ctx.stroke();
+
+                coords.forEach(c => {
+                    ctx.beginPath();
+                    ctx.arc(c.px, c.py, 4, 0, Math.PI * 2);
+                    ctx.fillStyle = '#ffffff';
+                    ctx.fill();
+                    ctx.strokeStyle = lineColor;
+                    ctx.lineWidth = 2.5;
+                    ctx.stroke();
+                });
+            }
+
+            function drawDonut(cx, cy, r, innerR, slices, isDark) {
+                const total = slices.reduce((s, item) => s + item.val, 0);
+                let start = -Math.PI / 2;
+                slices.forEach(s => {
+                    const angle = (s.val / total) * Math.PI * 2;
+                    ctx.beginPath();
+                    ctx.moveTo(cx, cy);
+                    ctx.arc(cx, cy, r, start, start + angle);
+                    ctx.closePath();
+                    ctx.fillStyle = s.color;
+                    ctx.fill();
+                    start += angle;
+                });
+                ctx.beginPath();
+                ctx.arc(cx, cy, innerR, 0, Math.PI * 2);
+                ctx.fillStyle = isDark ? '#1e293b' : '#ffffff';
+                ctx.fill();
+            }
+
+            // ==================== EXCEL DASHBOARDS (p-01, p-02) ====================
+            if (projectId === 'p-01' || projectId === 'p-02') {
+                const isRetail = projectId === 'p-01';
+                // Workbook background
+                ctx.fillStyle = '#f1f5f9';
+                ctx.fillRect(0, 0, 960, 540);
+                // Green Excel Title Bar & Ribbon
+                ctx.fillStyle = '#107c41';
+                ctx.fillRect(0, 0, 960, 38);
+                drawText(isRetail ? 'Retail_Sales_Dashboard.xlsx - Microsoft Excel' : 'Employee_HR_Salary_Analysis.xlsx - Microsoft Excel', 18, 24, '700 13px Inter, sans-serif', '#ffffff');
+                drawText('AutoSave ON   |   PivotTables   |   Slicers', 940, 24, '500 12px Inter, sans-serif', '#d1fae5', 'right');
+
+                // Formula bar
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 38, 960, 30);
+                ctx.strokeStyle = '#cbd5e1';
+                ctx.strokeRect(0, 38, 960, 30);
+                drawText('fx', 22, 58, 'italic 700 13px Georgia, serif', '#107c41');
+                drawText(isRetail ? '=SUMIFS(Sales_Data[Revenue], Sales_Data[Region], $B$4, Sales_Data[Quarter], "Q4")' : '=AVERAGEIFS(HR_Master[CTC_LPA], HR_Master[Department], B5, HR_Master[Status], "Active")', 58, 57, '500 12px monospace', '#334155');
+
+                // Dashboard Header Banner
+                roundRect(20, 82, 920, 46, 10, '#0f5132');
+                drawText(isRetail ? 'RETAIL SALES & REGIONAL REVENUE ANALYTICS DASHBOARD' : 'EMPLOYEE HR, HEADCOUNT & SALARY DISTRIBUTION DASHBOARD', 38, 111, '800 16px Inter, sans-serif', '#ffffff');
+                drawText(isRetail ? 'FY 2024-25 | All Regions' : 'HR Analytics | 1,240 Employees', 920, 110, '600 12px Inter, sans-serif', '#a7f3d0', 'right');
+
+                // 4 KPI Cards
+                const kpis = isRetail ? [
+                    { label: 'TOTAL REVENUE', val: '₹48.20 Lakhs', delta: '+14.8% YoY', col: '#107c41' },
+                    { label: 'TOTAL ORDERS', val: '12,840', delta: '+9.2% YoY', col: '#0284c7' },
+                    { label: 'PROFIT MARGIN', val: '18.4%', delta: '+2.1% pts', col: '#0d9488' },
+                    { label: 'AVG ORDER VALUE', val: '₹3,754', delta: '+5.1% YoY', col: '#d97706' }
+                ] : [
+                    { label: 'TOTAL HEADCOUNT', val: '1,240 Staff', delta: '94.2% Retention', col: '#107c41' },
+                    { label: 'AVG ANNUAL CTC', val: '₹7.85 LPA', delta: '+8.4% Appraisal', col: '#0284c7' },
+                    { label: 'ATTRITION RATE', val: '5.8%', delta: '-1.9% vs Last Yr', col: '#0d9488' },
+                    { label: 'MONTHLY PAYROLL', val: '₹81.1 Lakhs', delta: 'On Budget', col: '#7c3aed' }
+                ];
+                kpis.forEach((k, i) => {
+                    const kx = 20 + i * 233;
+                    roundRect(kx, 140, 221, 78, 10, '#ffffff', '#cbd5e1');
+                    ctx.fillStyle = k.col;
+                    ctx.fillRect(kx, 140, 6, 78);
+                    drawText(k.label, kx + 18, 162, '700 11px Inter, sans-serif', '#64748b');
+                    drawText(k.val, kx + 18, 189, '800 20px Inter, sans-serif', '#0f172a');
+                    drawText(k.delta, kx + 18, 208, '600 11px Inter, sans-serif', k.col);
+                });
+
+                // Left Chart Card
+                roundRect(20, 232, 540, 286, 12, '#ffffff', '#cbd5e1');
+                drawText(isRetail ? 'Monthly Sales Trend (Pivot Chart)' : 'Department-Wise Headcount & Avg Salary', 38, 260, '700 14px Inter, sans-serif', '#0f172a');
+                drawBarChart(
+                    45, 285, 490, 195,
+                    isRetail ? [42, 55, 49, 68, 74, 82, 79, 91, 96, 112] : [310, 240, 195, 165, 180, 150],
+                    isRetail ? ['Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec', 'Jan'] : ['Sales', 'IT/Tech', 'Ops', 'Finance', 'Marketing', 'HR'],
+                    isRetail ? ['#107c41', '#16a34a', '#15803d'] : ['#107c41', '#0284c7', '#0d9488', '#6366f1', '#f59e0b', '#ec4899'],
+                    false
+                );
+
+                // Right Pivot Table Card
+                roundRect(576, 232, 364, 286, 12, '#ffffff', '#cbd5e1');
+                drawText(isRetail ? 'Pivot Table: Category Summary' : 'Salary Band Pivot Summary', 594, 260, '700 14px Inter, sans-serif', '#0f172a');
+                const rows = isRetail ? [
+                    ['Category', 'Units', 'Revenue', 'Share'],
+                    ['Electronics', '4,120', '₹19.4L', '40.2%'],
+                    ['Apparel', '3,890', '₹12.1L', '25.1%'],
+                    ['Home Decor', '2,410', '₹9.2L', '19.1%'],
+                    ['Groceries', '2,420', '₹7.5L', '15.6%'],
+                    ['Grand Total', '12,840', '₹48.2L', '100%']
+                ] : [
+                    ['Department', 'Staff', 'Avg CTC', 'Rating'],
+                    ['IT & Data', '240', '₹11.2L', '4.5/5'],
+                    ['Sales', '310', '₹7.4L', '4.3/5'],
+                    ['Finance', '165', '₹8.6L', '4.4/5'],
+                    ['Operations', '195', '₹6.5L', '4.1/5'],
+                    ['Total / Avg', '1,240', '₹7.85L', '4.3/5']
+                ];
+                rows.forEach((r, ri) => {
+                    const ry = 280 + ri * 38;
+                    const isHeader = ri === 0;
+                    const isTotal = ri === rows.length - 1;
+                    roundRect(592, ry, 332, 32, 6, isHeader ? '#dcfce7' : (isTotal ? '#f1f5f9' : '#ffffff'), '#e2e8f0');
+                    const font = (isHeader || isTotal) ? '700 11.5px Inter, sans-serif' : '500 11.5px Inter, sans-serif';
+                    const col = isHeader ? '#14532d' : '#1e293b';
+                    drawText(r[0], 602, ry + 20, font, col);
+                    drawText(r[1], 735, ry + 20, font, col, 'right');
+                    drawText(r[2], 830, ry + 20, font, col, 'right');
+                    drawText(r[3], 914, ry + 20, font, isHeader ? col : '#107c41', 'right');
+                });
+            }
+
+            // ==================== POWER BI DASHBOARDS (p-03, p-04, p-05, p-06) ====================
+            else if (['p-03', 'p-04', 'p-05', 'p-06'].includes(projectId)) {
+                ctx.fillStyle = '#0f172a';
+                ctx.fillRect(0, 0, 960, 540);
+
+                // Top Power BI Header
+                ctx.fillStyle = '#1e293b';
+                ctx.fillRect(0, 0, 960, 48);
+                roundRect(18, 11, 26, 26, 6, '#f59e0b');
+                drawText('BI', 31, 29, '800 12px Inter, sans-serif', '#0f172a', 'center');
+
+                const pbiMeta = {
+                    'p-03': {
+                        title: 'E-COMMERCE SALES & CUSTOMER ANALYTICS — POWER BI',
+                        sub: 'DAX Measures | Customer Segmentation | YoY Growth',
+                        kpis: [
+                            { l: 'GROSS REVENUE', v: '₹1.42 Cr', d: '+22.4% ▲', c: '#f59e0b' },
+                            { l: 'ACTIVE CUSTOMERS', v: '18,920', d: '+15.1% ▲', c: '#38bdf8' },
+                            { l: 'REPEAT ORDER RATE', v: '44.8%', d: '+4.2% ▲', c: '#10b981' },
+                            { l: 'AVG CART VALUE', v: '₹1,290', d: '+6.8% ▲', c: '#a78bfa' }
+                        ],
+                        lineTitle: 'Weekly Revenue & Conversion Velocity (DAX)',
+                        linePts: [42, 48, 45, 59, 64, 61, 75, 84, 81, 95, 108, 118],
+                        lineCol: '#f59e0b',
+                        fillCol: 'rgba(245, 158, 11, 0.18)',
+                        donutTitle: 'Sales by Channel',
+                        slices: [
+                            { label: 'Mobile App (52%)', val: 52, color: '#f59e0b' },
+                            { label: 'Website (33%)', val: 33, color: '#38bdf8' },
+                            { label: 'Social (15%)', val: 15, color: '#10b981' }
+                        ]
+                    },
+                    'p-04': {
+                        title: 'BANKING & FINANCIAL PERFORMANCE DASHBOARD — POWER BI',
+                        sub: 'Loan Portfolio | NPA Tracking | Branch Profitability',
+                        kpis: [
+                            { l: 'TOTAL DEPOSITS', v: '₹428.5 Cr', d: '+11.6% ▲', c: '#38bdf8' },
+                            { l: 'LOAN DISBURSED', v: '₹312.0 Cr', d: '+14.2% ▲', c: '#10b981' },
+                            { l: 'NET NPA RATIO', v: '1.42%', d: '-0.38% ▼', c: '#f59e0b' },
+                            { l: 'NET INTEREST MARGIN', v: '4.15%', d: '+0.25% ▲', c: '#a78bfa' }
+                        ],
+                        lineTitle: 'Quarterly Net Profit & Interest Income Trend',
+                        linePts: [50, 54, 58, 62, 69, 73, 80, 88, 92, 99, 105, 115],
+                        lineCol: '#38bdf8',
+                        fillCol: 'rgba(56, 189, 248, 0.18)',
+                        donutTitle: 'Loan Book Mix',
+                        slices: [
+                            { label: 'Home Loans (46%)', val: 46, color: '#38bdf8' },
+                            { label: 'MSME / Biz (34%)', val: 34, color: '#10b981' },
+                            { label: 'Auto/Personal (20%)', val: 20, color: '#f59e0b' }
+                        ]
+                    },
+                    'p-05': {
+                        title: 'HOSPITAL & HEALTHCARE ANALYTICS — POWER BI',
+                        sub: 'Patient Flow | Bed Occupancy | Department SLA',
+                        kpis: [
+                            { l: 'TOTAL ADMISSIONS', v: '6,480', d: '98.2% Satisfaction', c: '#14b8a6' },
+                            { l: 'BED OCCUPANCY', v: '84.5%', d: 'Optimal Zone', c: '#38bdf8' },
+                            { l: 'AVG WAIT TIME', v: '14 Mins', d: '-6 Mins Improved', c: '#10b981' },
+                            { l: 'RECOVERY RATE', v: '96.4%', d: '+1.2% ▲', c: '#f59e0b' }
+                        ],
+                        lineTitle: 'Monthly OPD & IPD Patient Volume Trend',
+                        linePts: [62, 68, 65, 72, 79, 85, 82, 88, 94, 91, 98, 104],
+                        lineCol: '#14b8a6',
+                        fillCol: 'rgba(20, 184, 166, 0.2)',
+                        donutTitle: 'Department Share',
+                        slices: [
+                            { label: 'Cardiology (38%)', val: 38, color: '#14b8a6' },
+                            { label: 'Orthopedics (35%)', val: 35, color: '#38bdf8' },
+                            { label: 'Pediatrics (27%)', val: 27, color: '#f59e0b' }
+                        ]
+                    },
+                    'p-06': {
+                        title: 'SUPPLY CHAIN & INVENTORY MANAGEMENT — POWER BI',
+                        sub: 'OTIF Delivery | Warehouse Stock | Supplier Lead Time',
+                        kpis: [
+                            { l: 'ON-TIME DELIVERY', v: '95.6%', d: '+3.4% ▲', c: '#10b981' },
+                            { l: 'INVENTORY VALUE', v: '₹86.4 L', d: '18 Days Cover', c: '#f59e0b' },
+                            { l: 'STOCKOUT SKUS', v: '1.2%', d: '-2.1% Reduced', c: '#38bdf8' },
+                            { l: 'AVG LEAD TIME', v: '3.2 Days', d: '-0.8 Days Faster', c: '#a78bfa' }
+                        ],
+                        lineTitle: 'Warehouse Fulfillment & Dispatch Efficiency (%)',
+                        linePts: [78, 80, 82, 81, 85, 87, 89, 88, 92, 94, 95, 96],
+                        lineCol: '#10b981',
+                        fillCol: 'rgba(16, 185, 129, 0.2)',
+                        donutTitle: 'Stock Status',
+                        slices: [
+                            { label: 'In Stock (74%)', val: 74, color: '#10b981' },
+                            { label: 'In Transit (18%)', val: 18, color: '#38bdf8' },
+                            { label: 'Reorder Alert (8%)', val: 8, color: '#f43f5e' }
+                        ]
+                    }
+                }[projectId];
+
+                drawText(pbiMeta.title, 56, 29, '800 14px Inter, sans-serif', '#f8fafc');
+                drawText(pbiMeta.sub, 940, 29, '500 12px Inter, sans-serif', '#94a3b8', 'right');
+
+                // Slicer pills bar
+                ['Filter: All Regions ▾', 'Period: FY 2024-25 ▾', 'Segment: Enterprise & Retail ▾', 'Live Power Query'].forEach((s, i) => {
+                    roundRect(20 + i * 233, 60, 221, 30, 8, '#1e293b', '#334155');
+                    drawText(s, 34 + i * 233, 79, '600 11.5px Inter, sans-serif', i === 3 ? '#fbbf24' : '#cbd5e1');
+                });
+
+                // 4 KPI Cards
+                pbiMeta.kpis.forEach((k, i) => {
+                    const kx = 20 + i * 233;
+                    roundRect(kx, 102, 221, 84, 12, '#1e293b', '#334155');
+                    drawText(k.l, kx + 16, 126, '700 11px Inter, sans-serif', '#94a3b8');
+                    drawText(k.v, kx + 16, 155, '800 22px Inter, sans-serif', '#ffffff');
+                    drawText(k.d, kx + 16, 175, '700 11.5px Inter, sans-serif', k.c);
+                });
+
+                // Line Chart Panel
+                roundRect(20, 200, 580, 320, 12, '#1e293b', '#334155');
+                drawText(pbiMeta.lineTitle, 40, 230, '700 14px Inter, sans-serif', '#f8fafc');
+                drawLineChart(46, 255, 526, 220, pbiMeta.linePts, pbiMeta.lineCol, pbiMeta.fillCol, true);
+                ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'].forEach((m, idx) => {
+                    drawText(m, 46 + (idx / 11) * 526, 498, '600 11px Inter, sans-serif', '#94a3b8', 'center');
+                });
+
+                // Donut Panel
+                roundRect(616, 200, 324, 320, 12, '#1e293b', '#334155');
+                drawText(pbiMeta.donutTitle, 636, 230, '700 14px Inter, sans-serif', '#f8fafc');
+                drawDonut(778, 332, 76, 44, pbiMeta.slices, true);
+                drawText('100%', 778, 337, '800 15px Inter, sans-serif', '#ffffff', 'center');
+
+                pbiMeta.slices.forEach((sl, idx) => {
+                    const ly = 434 + idx * 26;
+                    roundRect(640, ly - 10, 12, 12, 3, sl.color);
+                    drawText(sl.label, 662, ly, '600 12px Inter, sans-serif', '#e2e8f0');
+                });
+            }
+
+            // ==================== MYSQL WORKBENCH SCREENSHOTS (p-07, p-08) ====================
+            else if (projectId === 'p-07' || projectId === 'p-08') {
+                const isEcom = projectId === 'p-07';
+                ctx.fillStyle = '#0b1120';
+                ctx.fillRect(0, 0, 960, 540);
+
+                // MySQL Workbench Header
+                ctx.fillStyle = '#1e293b';
+                ctx.fillRect(0, 0, 960, 44);
+                roundRect(18, 10, 74, 24, 6, '#0284c7');
+                drawText('MySQL 8.0', 55, 26, '800 11.5px Inter, sans-serif', '#ffffff', 'center');
+                drawText(isEcom ? 'ecommerce_analytics.sql — MySQL Workbench' : 'banking_fraud_detection.sql — MySQL Workbench', 106, 27, '700 13.5px Inter, sans-serif', '#f1f5f9');
+                drawText('⚡ Query Executed (0.042 sec)', 940, 27, '600 12px Inter, sans-serif', '#34d399', 'right');
+
+                // Left Schema Sidebar
+                roundRect(16, 56, 210, 468, 10, '#111827', '#1f2937');
+                drawText('SCHEMAS', 30, 82, '800 11px Inter, sans-serif', '#38bdf8');
+                const tables = isEcom
+                    ? ['▾ ecommerce_db', '   ⊞ customers (45,200)', '   ⊞ orders (128,450)', '   ⊞ order_items (310K)', '   ⊞ products (2,840)', '   ⊞ payments (128,450)']
+                    : ['▾ core_banking_db', '   ⊞ accounts (82,100)', '   ⊞ transactions (1.4M)', '   ⊞ fraud_alerts (1,284)', '   ⊞ customers_kyc', '   ⊞ branch_master'];
+                tables.forEach((t, idx) => {
+                    drawText(t, 28, 110 + idx * 28, idx === 0 ? '700 12.5px monospace' : '500 12px monospace', idx === 0 ? '#f8fafc' : '#94a3b8');
+                });
+
+                // Top SQL Editor Box
+                roundRect(240, 56, 704, 212, 10, '#0f172a', '#334155');
+                drawText('SQL QUERY EDITOR', 258, 80, '700 11px Inter, sans-serif', '#64748b');
+                const sqlLines = isEcom ? [
+                    { ln: '1', txt: 'SELECT c.city, p.category, COUNT(o.order_id) AS total_orders,', col: '#38bdf8' },
+                    { ln: '2', txt: '       ROUND(SUM(oi.quantity * oi.unit_price), 2) AS net_revenue', col: '#f8fafc' },
+                    { ln: '3', txt: 'FROM orders o', col: '#c084fc' },
+                    { ln: '4', txt: 'JOIN customers c ON o.customer_id = c.customer_id', col: '#c084fc' },
+                    { ln: '5', txt: 'JOIN order_items oi ON o.order_id = oi.order_id', col: '#c084fc' },
+                    { ln: '6', txt: 'JOIN products p ON oi.product_id = p.product_id', col: '#c084fc' },
+                    { ln: '7', txt: 'WHERE o.order_status = "Delivered" AND YEAR(o.order_date) = 2025', col: '#fbbf24' },
+                    { ln: '8', txt: 'GROUP BY c.city, p.category ORDER BY net_revenue DESC LIMIT 5;', col: '#34d399' }
+                ] : [
+                    { ln: '1', txt: 'SELECT t.account_id, a.holder_name, t.txn_amount, t.location,', col: '#38bdf8' },
+                    { ln: '2', txt: '       COUNT(*) OVER(PARTITION BY t.account_id) AS txns_1hr_window', col: '#f8fafc' },
+                    { ln: '3', txt: 'FROM transactions t', col: '#c084fc' },
+                    { ln: '4', txt: 'JOIN accounts a ON t.account_id = a.account_id', col: '#c084fc' },
+                    { ln: '5', txt: 'WHERE t.txn_amount > 75000 AND t.is_foreign_ip = 1', col: '#fbbf24' },
+                    { ln: '6', txt: '  AND t.risk_score >= 85', col: '#f87171' },
+                    { ln: '7', txt: 'ORDER BY t.risk_score DESC, t.txn_amount DESC LIMIT 5;', col: '#34d399' }
+                ];
+                sqlLines.forEach((s, i) => {
+                    const y = 104 + i * 20;
+                    drawText(s.ln, 258, y, '600 12px monospace', '#475569');
+                    drawText(s.txt, 282, y, '600 12px monospace', s.col);
+                });
+
+                // Bottom Result Grid
+                roundRect(240, 280, 704, 244, 10, '#111827', '#334155');
+                drawText('RESULT GRID — 5 ROWS RETURNED', 258, 304, '700 11px Inter, sans-serif', '#34d399');
+
+                const gridRows = isEcom ? [
+                    ['city', 'category', 'total_orders', 'net_revenue'],
+                    ['Delhi NCR', 'Electronics', '4,820', '₹42,18,500.00'],
+                    ['Mumbai', 'Fashion & Apparel', '4,190', '₹31,84,200.00'],
+                    ['Bengaluru', 'Electronics', '3,740', '₹36,92,100.00'],
+                    ['Jaipur', 'Home & Kitchen', '2,610', '₹18,45,900.00'],
+                    ['Pune', 'Accessories', '2,290', '₹14,12,350.00']
+                ] : [
+                    ['account_id', 'holder_name', 'txn_amount', 'risk_score'],
+                    ['AC-90482', 'R. Sharma', '₹2,45,000', '96 (HIGH)'],
+                    ['AC-77319', 'A. Verma', '₹1,88,500', '93 (HIGH)'],
+                    ['AC-61204', 'S. Nair', '₹1,42,000', '91 (HIGH)'],
+                    ['AC-55890', 'M. Khan', '₹98,400', '88 (MEDIUM)'],
+                    ['AC-41922', 'P. Joshi', '₹84,000', '86 (MEDIUM)']
+                ];
+                gridRows.forEach((r, ri) => {
+                    const ry = 318 + ri * 33;
+                    const isHead = ri === 0;
+                    roundRect(254, ry, 676, 28, 5, isHead ? '#1e293b' : '#0f172a', '#1e293b');
+                    const f = isHead ? '700 12px monospace' : '500 12px monospace';
+                    const c = isHead ? '#38bdf8' : '#e2e8f0';
+                    drawText(r[0], 268, ry + 18, f, c);
+                    drawText(r[1], 425, ry + 18, f, c);
+                    drawText(r[2], 620, ry + 18, f, c);
+                    drawText(r[3], 780, ry + 18, f, isHead ? c : (isEcom ? '#34d399' : '#f87171'));
+                });
+            }
+
+            // ==================== PYTHON PANDAS & NUMPY NOTEBOOKS (p-09, p-10, p-11) ====================
+            else if (['p-09', 'p-10', 'p-11'].includes(projectId)) {
+                ctx.fillStyle = '#0f172a';
+                ctx.fillRect(0, 0, 960, 540);
+
+                // Jupyter Header
+                ctx.fillStyle = '#1e293b';
+                ctx.fillRect(0, 0, 960, 44);
+                roundRect(18, 10, 72, 24, 6, '#f97316');
+                drawText('Jupyter', 54, 26, '800 12px Inter, sans-serif', '#ffffff', 'center');
+
+                const pyMeta = {
+                    'p-09': {
+                        file: 'Netflix_Movies_TV_EDA.ipynb — Python 3 (Pandas & Matplotlib)',
+                        code: [
+                            'import pandas as pd, matplotlib.pyplot as plt',
+                            'df = pd.read_csv("netflix_titles.csv").dropna(subset=["country", "rating"])',
+                            'content_split = df["type"].value_counts()  # Movies: 69.6% | TV Shows: 30.4%'
+                        ],
+                        chartTitle: 'Netflix Content Growth by Release Year (2015–2024)',
+                        vals: [180, 320, 540, 890, 1240, 1490, 1380, 1520, 1640, 1790],
+                        lbls: ['2015', '2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024'],
+                        cols: ['#e11d48', '#f43f5e'],
+                        statsTitle: 'Pandas Summary Metrics',
+                        stats: [
+                            ['Total Titles', '8,807'],
+                            ['Movies Share', '69.6% (6,131)'],
+                            ['TV Shows Share', '30.4% (2,676)'],
+                            ['Top Country', 'United States'],
+                            ['Top Genre', 'International Dramas']
+                        ]
+                    },
+                    'p-10': {
+                        file: 'Retail_Customer_Shopping_EDA.ipynb — Python 3 (Pandas)',
+                        code: [
+                            'import pandas as pd, numpy as np',
+                            'df = pd.read_csv("customer_shopping_behavior.csv")',
+                            'segment_rev = df.groupby(["Age_Group", "Category"])["Purchase_USD"].agg(["count","mean"])'
+                        ],
+                        chartTitle: 'Average Customer Spend by Age Segment (₹)',
+                        vals: [2450, 3890, 4620, 4180, 3120, 2740],
+                        lbls: ['18-24', '25-34', '35-44', '45-54', '55-64', '65+'],
+                        cols: ['#6366f1', '#8b5cf6', '#38bdf8'],
+                        statsTitle: 'Customer Segmentation KPIs',
+                        stats: [
+                            ['Total Shoppers', '3,900'],
+                            ['Peak Age Group', '35–44 Years'],
+                            ['Subscription Rate', '27.0% Active'],
+                            ['Top Payment', 'UPI / Credit Card'],
+                            ['Avg Review Rating', '3.75 / 5.0']
+                        ]
+                    },
+                    'p-11': {
+                        file: 'Student_Academic_Performance_NumPy.ipynb — Python 3 (NumPy)',
+                        code: [
+                            'import numpy as np',
+                            'scores = np.loadtxt("student_exam_scores.csv", delimiter=",", skiprows=1)',
+                            'mean_scores, p90 = np.mean(scores, axis=0), np.percentile(scores, 90, axis=0)'
+                        ],
+                        chartTitle: 'Subject-Wise Mean & 90th Percentile Scores (NumPy Array)',
+                        vals: [78.4, 82.1, 74.6, 86.5, 81.2],
+                        lbls: ['Maths', 'Statistics', 'Accounts', 'Comp Sci', 'Economics'],
+                        cols: ['#0d9488', '#38bdf8', '#6366f1', '#f59e0b', '#10b981'],
+                        statsTitle: 'NumPy Statistical Array Output',
+                        stats: [
+                            ['Total Students', '1,000'],
+                            ['Overall Mean', '80.56%'],
+                            ['Std Deviation', '11.42'],
+                            ['90th Percentile', '94.0%'],
+                            ['Pass Percentage', '93.8%']
+                        ]
+                    }
+                }[projectId];
+
+                drawText(pyMeta.file, 104, 27, '700 13px Inter, sans-serif', '#f1f5f9');
+                drawText('● Python 3 Kernel Idle', 940, 27, '600 12px Inter, sans-serif', '#34d399', 'right');
+
+                // Code Cell
+                roundRect(20, 56, 920, 96, 10, '#111827', '#334155');
+                drawText('In [1]:', 34, 82, '700 12px monospace', '#38bdf8');
+                pyMeta.code.forEach((line, idx) => {
+                    drawText(line, 96, 82 + idx * 24, '500 12.5px monospace', idx === 2 ? '#a5f3fc' : '#e2e8f0');
+                });
+
+                // Left Matplotlib Chart Output
+                roundRect(20, 166, 560, 354, 12, '#1e293b', '#334155');
+                drawText('Out [1]:  ' + pyMeta.chartTitle, 38, 194, '700 13.5px Inter, sans-serif', '#f8fafc');
+                drawBarChart(46, 222, 508, 250, pyMeta.vals, pyMeta.lbls, pyMeta.cols, true);
+
+                // Right DataFrame / Array Output Card
+                roundRect(596, 166, 344, 354, 12, '#1e293b', '#334155');
+                drawText(pyMeta.statsTitle, 616, 196, '700 14px Inter, sans-serif', '#f8fafc');
+                pyMeta.stats.forEach((st, idx) => {
+                    const sy = 220 + idx * 56;
+                    roundRect(614, sy, 308, 44, 8, '#0f172a', '#334155');
+                    drawText(st[0], 628, sy + 26, '600 12px Inter, sans-serif', '#94a3b8');
+                    drawText(st[1], 908, sy + 26, '800 13px Inter, sans-serif', '#38bdf8', 'right');
+                });
+            }
+
+            // ==================== PYTHON + MYSQL + TKINTER DESKTOP APPS (p-12, p-13) ====================
+            else {
+                const isEmp = projectId === 'p-12';
+                ctx.fillStyle = '#e2e8f0';
+                ctx.fillRect(0, 0, 960, 540);
+
+                // Window Frame
+                roundRect(18, 14, 924, 512, 12, '#f8fafc', '#94a3b8');
+                // Window Title Bar
+                ctx.fillStyle = '#1e1b4b';
+                ctx.fillRect(18, 14, 924, 42);
+                // macOS/Windows dots
+                ['#f43f5e', '#f59e0b', '#10b981'].forEach((c, i) => {
+                    ctx.beginPath();
+                    ctx.arc(42 + i * 20, 35, 6, 0, Math.PI * 2);
+                    ctx.fillStyle = c;
+                    ctx.fill();
+                });
+                drawText(
+                    isEmp ? 'Employee Management & HR Analytics System — Python Tkinter + MySQL' : 'Inventory & Billing POS Management System — Python Tkinter + MySQL',
+                    112, 40, '700 13.5px Inter, sans-serif', '#ffffff'
+                );
+                drawText('MySQL Connected ●', 924, 40, '700 11.5px Inter, sans-serif', '#34d399', 'right');
+
+                // Left Input Form Panel
+                roundRect(34, 72, 310, 438, 10, '#ffffff', '#cbd5e1');
+                drawText(isEmp ? 'Employee Entry & Payroll Form' : 'Product & Billing Cart Entry', 50, 100, '800 14px Inter, sans-serif', '#1e1b4b');
+
+                const fields = isEmp
+                    ? [
+                        ['Employee ID', 'EMP-1042'],
+                        ['Full Name', 'Rohit Kumar'],
+                        ['Department', 'Data Analytics'],
+                        ['Monthly Basic (₹)', '₹48,500'],
+                        ['Attendance (%)', '96.5%']
+                    ]
+                    : [
+                        ['Item SKU / Code', 'SKU-8841'],
+                        ['Product Name', 'Wireless Barcode Scanner'],
+                        ['Quantity & Rate', '2 x ₹2,450'],
+                        ['GST (18%)', '₹882.00'],
+                        ['Grand Total', '₹5,782.00']
+                    ];
+                fields.forEach((f, idx) => {
+                    const fy = 118 + idx * 58;
+                    drawText(f[0], 50, fy + 12, '600 11px Inter, sans-serif', '#64748b');
+                    roundRect(50, fy + 18, 278, 30, 6, '#f1f5f9', '#cbd5e1');
+                    drawText(f[1], 62, fy + 37, '600 12px Inter, sans-serif', '#0f172a');
+                });
+
+                // CRUD Action Buttons
+                roundRect(50, 418, 134, 34, 8, '#2563eb');
+                drawText(isEmp ? '+ Add Record' : '+ Add to Bill', 117, 439, '700 12px Inter, sans-serif', '#ffffff', 'center');
+                roundRect(194, 418, 134, 34, 8, '#0d9488');
+                drawText(isEmp ? 'Update / Sync' : 'Print Invoice', 261, 439, '700 12px Inter, sans-serif', '#ffffff', 'center');
+                roundRect(50, 460, 278, 34, 8, '#e2e8f0');
+                drawText('Clear Form / Export CSV', 189, 481, '700 11.5px Inter, sans-serif', '#334155', 'center');
+
+                // Right Treeview Table & Live Analytics Panel
+                roundRect(360, 72, 566, 290, 10, '#ffffff', '#cbd5e1');
+                drawText(isEmp ? 'MySQL Live Employee Treeview Table' : 'Live Stock & Billing Invoice Table', 378, 100, '800 14px Inter, sans-serif', '#1e1b4b');
+
+                const tRows = isEmp ? [
+                    ['Emp ID', 'Name', 'Department', 'Salary', 'Status'],
+                    ['EMP-1041', 'Anjali Sharma', 'Finance', '₹52,000', 'Active'],
+                    ['EMP-1042', 'Rohit Kumar', 'Analytics', '₹48,500', 'Active'],
+                    ['EMP-1043', 'Deepak Yadav', 'Operations', '₹39,000', 'Active'],
+                    ['EMP-1044', 'Neha Verma', 'HR & Admin', '₹44,000', 'Active'],
+                    ['EMP-1045', 'Vikram Singh', 'Sales', '₹41,500', 'Active']
+                ] : [
+                    ['SKU', 'Item Description', 'Stock', 'Unit Price', 'Subtotal'],
+                    ['SKU-8841', 'Barcode Scanner', '42 pcs', '₹2,450', '₹4,900'],
+                    ['SKU-3310', 'Thermal Printer', '18 pcs', '₹4,200', '₹4,200'],
+                    ['SKU-1904', 'POS Cash Drawer', '25 pcs', '₹3,100', '₹3,100'],
+                    ['SKU-7721', 'Label Roll Pack', '120 pcs', '₹450', '₹900'],
+                    ['TOTAL', '4 Items (Incl. GST)', '—', '—', '₹15,458']
+                ];
+                tRows.forEach((r, ri) => {
+                    const ry = 116 + ri * 38;
+                    const isHead = ri === 0;
+                    const isLast = ri === tRows.length - 1 && !isEmp;
+                    roundRect(376, ry, 534, 32, 6, isHead ? '#e0e7ff' : (isLast ? '#dcfce7' : '#f8fafc'), '#e2e8f0');
+                    const f = (isHead || isLast) ? '700 11.5px Inter, sans-serif' : '500 11.5px Inter, sans-serif';
+                    const c = isHead ? '#1e1b4b' : '#1e293b';
+                    drawText(r[0], 388, ry + 20, f, c);
+                    drawText(r[1], 472, ry + 20, f, c);
+                    drawText(r[2], 625, ry + 20, f, c);
+                    drawText(r[3], 735, ry + 20, f, c);
+                    drawText(r[4], 896, ry + 20, f, isHead ? c : '#059669', 'right');
+                });
+
+                // Bottom Summary Strip inside GUI
+                roundRect(360, 376, 566, 134, 10, '#ffffff', '#cbd5e1');
+                drawText(isEmp ? 'Built-In HR Analytics Summary' : 'Daily POS Sales & Low-Stock Alerts', 378, 404, '700 13.5px Inter, sans-serif', '#1e1b4b');
+                const guiStats = isEmp ? [
+                    { l: 'TOTAL EMPLOYEES', v: '148 Active', c: '#2563eb' },
+                    { l: 'MONTHLY PAYROLL', v: '₹64.8 Lakhs', c: '#0d9488' },
+                    { l: 'AVG ATTENDANCE', v: '95.4%', c: '#7c3aed' }
+                ] : [
+                    { l: 'TODAY BILLS', v: '64 Invoices', c: '#2563eb' },
+                    { l: 'TODAY REVENUE', v: '₹1,18,450', c: '#059669' },
+                    { l: 'LOW STOCK ITEMS', v: '3 SKUs Alert', c: '#e11d48' }
+                ];
+                guiStats.forEach((gs, i) => {
+                    const gx = 378 + i * 182;
+                    roundRect(gx, 418, 170, 76, 8, '#f1f5f9', '#e2e8f0');
+                    drawText(gs.l, gx + 14, 442, '700 10.5px Inter, sans-serif', '#64748b');
+                    drawText(gs.v, gx + 14, 472, '800 18px Inter, sans-serif', gs.c);
+                });
+            }
+
+            return canvas.toDataURL('image/png');
+        }
+
+        // 9. Data Analytics Projects (All 13 Projects with Built-in Topic-Wise Dashboard Photos)
+        const STORAGE_KEY = 'vipin_portfolio_projects_v6';
         let activeFilter = 'All';
         let viewMode = 'cards';
+        let currentModalImageBase64 = '';
 
-        const defaultProjects = [
+        const defaultProjectsMeta = [
             { id: 'p-01', num: 1, name: 'Retail Sales Analysis', tech: 'Excel', category: 'Excel', link: '' },
             { id: 'p-02', num: 2, name: 'Employee HR & Salary Analysis', tech: 'Excel', category: 'Excel', link: '' },
             { id: 'p-03', num: 3, name: 'E-Commerce Sales & Customer Analytics', tech: 'Power BI', category: 'Power BI', link: '' },
@@ -1088,20 +1782,33 @@
             { id: 'p-13', num: 13, name: 'Inventory & Billing Management System', tech: 'Python + MySQL + Tkinter', category: 'Python', link: '' }
         ];
 
+        function buildDefaultProjectsWithPhotos() {
+            return defaultProjectsMeta.map(p => ({
+                ...p,
+                image: generateTopicDashboardImage(p.id)
+            }));
+        }
+
         function getProjects() {
             try {
                 const raw = localStorage.getItem(STORAGE_KEY);
                 if (raw) {
-                    return JSON.parse(raw);
+                    const parsed = JSON.parse(raw);
+                    return parsed.map(p => ({
+                        ...p,
+                        image: p.image || generateTopicDashboardImage(p.id)
+                    }));
                 }
             } catch (e) {}
-            return defaultProjects;
+            return buildDefaultProjectsWithPhotos();
         }
 
         function saveProjects(list) {
             try {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
-            } catch (e) {}
+            } catch (e) {
+                showToast('Storage full! Try using a smaller photo or an Image URL.');
+            }
             renderProjects();
         }
 
@@ -1138,22 +1845,26 @@
                 case 'Excel':
                     return {
                         icon: 'fa-solid fa-file-excel',
+                        gradient: 'from-emerald-600 to-teal-700',
                         classes: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800'
                     };
                 case 'Power BI':
                     return {
                         icon: 'fa-solid fa-chart-simple',
+                        gradient: 'from-amber-500 to-orange-600',
                         classes: 'bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300 border-amber-200 dark:border-amber-800'
                     };
                 case 'MySQL':
                     return {
                         icon: 'fa-solid fa-database',
+                        gradient: 'from-sky-600 to-blue-700',
                         classes: 'bg-sky-50 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300 border-sky-200 dark:border-sky-800'
                     };
                 case 'Python':
                 default:
                     return {
                         icon: 'fa-brands fa-python',
+                        gradient: 'from-indigo-600 to-purple-700',
                         classes: 'bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300 border-indigo-200 dark:border-indigo-800'
                     };
             }
@@ -1215,10 +1926,11 @@
                 const safeName = escapeHTML(proj.name);
                 const safeTech = escapeHTML(proj.tech);
                 const safeLink = escapeHTML(proj.link || '');
+                const hasImage = Boolean(proj.image && proj.image.trim() !== '');
 
                 const openLinkBtnCard = proj.link
-                    ? `<a href="${safeLink}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-primary-600 hover:bg-primary-700 text-white font-semibold text-xs transition flex items-center gap-1.5">
-                           <i class="fa-solid fa-arrow-up-right-from-square"></i> Open Link
+                    ? `<a href="${safeLink}" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl bg-primary-600 hover:bg-primary-700 text-white font-semibold text-xs transition flex items-center gap-1.5">
+                           <i class="fa-solid fa-arrow-up-right-from-square"></i> Open
                        </a>`
                     : '';
 
@@ -1228,28 +1940,51 @@
                        </a>`
                     : '';
 
+                // Card Thumbnail / Photo Area
+                const mediaAreaHTML = hasImage
+                    ? `<div class="relative h-44 w-full bg-slate-200 dark:bg-slate-800 overflow-hidden group cursor-pointer" onclick="openImageLightbox('${proj.id}')">
+                           <img src="${proj.image}" alt="${safeName}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                           <div class="absolute inset-0 bg-slate-900/0 group-hover:bg-slate-900/35 transition flex items-center justify-center">
+                               <span class="opacity-0 group-hover:opacity-100 px-3 py-1.5 rounded-lg bg-white/95 text-slate-900 text-xs font-bold shadow flex items-center gap-1.5 transition">
+                                   <i class="fa-solid fa-expand"></i> View Full Photo
+                               </span>
+                           </div>
+                           <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-slate-900/80 text-white text-xs font-extrabold backdrop-blur-sm">
+                               #${numStr}
+                           </span>
+                       </div>`
+                    : `<div onclick="openEditProjectModal('${proj.id}')" title="Click to add project photo" class="cursor-pointer relative h-36 w-full bg-gradient-to-br ${badge.gradient} flex flex-col items-center justify-center text-white p-4 group overflow-hidden">
+                           <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-black/25 text-white text-xs font-extrabold">
+                               #${numStr}
+                           </span>
+                           <i class="${badge.icon} text-3xl opacity-90 mb-2 group-hover:scale-110 transition-transform"></i>
+                           <span class="text-xs font-semibold bg-white/20 hover:bg-white/30 px-3 py-1 rounded-full backdrop-blur-sm flex items-center gap-1.5 transition">
+                               <i class="fa-solid fa-camera"></i> + Add Project Photo
+                           </span>
+                       </div>`;
+
                 // 1. Render Card
                 const card = document.createElement('div');
-                card.className = 'bg-slate-50 dark:bg-slate-900 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-4';
+                card.className = 'bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col justify-between';
                 card.innerHTML = `
-                    <div class="flex flex-wrap items-center gap-2.5">
-                        <span class="text-sm sm:text-base font-extrabold text-primary-600 dark:text-primary-400">
-                            ${numStr}.
-                        </span>
-                        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-snug">
-                            ${safeName}
-                        </h3>
-                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold border ${badge.classes}">
-                            <i class="${badge.icon}"></i>
-                            ${safeTech}
-                        </span>
+                    <div>
+                        ${mediaAreaHTML}
+                        <div class="p-5 space-y-2.5">
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold border ${badge.classes}">
+                                <i class="${badge.icon}"></i>
+                                ${safeTech}
+                            </span>
+                            <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-snug">
+                                ${safeName}
+                            </h3>
+                        </div>
                     </div>
 
-                    <div class="pt-3.5 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between gap-2">
+                    <div class="px-5 pb-5 pt-3 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between gap-2">
                         <div class="flex items-center gap-2">
-                            <button type="button" onclick="openEditProjectModal('${proj.id}')" class="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-800 hover:bg-primary-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 hover:text-primary-600 border border-slate-200 dark:border-slate-700 font-semibold text-xs transition flex items-center gap-1.5">
-                                <i class="fa-solid fa-link text-primary-600"></i>
-                                ${proj.link ? 'Edit Link' : 'Attach Link'}
+                            <button type="button" onclick="openEditProjectModal('${proj.id}')" class="px-3 py-2 rounded-xl bg-white dark:bg-slate-800 hover:bg-primary-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 hover:text-primary-600 border border-slate-200 dark:border-slate-700 font-semibold text-xs transition flex items-center gap-1.5">
+                                <i class="fa-solid fa-image text-primary-600"></i>
+                                ${hasImage || proj.link ? 'Edit / Photo' : 'Add Photo / Link'}
                             </button>
                             ${openLinkBtnCard}
                         </div>
@@ -1261,10 +1996,17 @@
                 cardsContainer.appendChild(card);
 
                 // 2. Render Table Row
+                const tableThumb = hasImage
+                    ? `<img src="${proj.image}" alt="${safeName}" onclick="openImageLightbox('${proj.id}')" class="w-14 h-10 rounded-lg object-cover border border-slate-300 dark:border-slate-700 cursor-pointer hover:opacity-80">`
+                    : `<button type="button" onclick="openEditProjectModal('${proj.id}')" class="w-14 h-10 rounded-lg bg-slate-200/70 dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-primary-600 flex items-center justify-center text-xs" title="Add Photo">
+                           <i class="fa-solid fa-camera"></i>
+                       </button>`;
+
                 const tr = document.createElement('tr');
                 tr.className = 'hover:bg-white dark:hover:bg-slate-800/50 transition';
                 tr.innerHTML = `
                     <td class="py-3.5 px-4 font-bold text-primary-600 dark:text-primary-400">${numStr}</td>
+                    <td class="py-3.5 px-4">${tableThumb}</td>
                     <td class="py-3.5 px-4 font-bold text-slate-900 dark:text-white">${safeName}</td>
                     <td class="py-3.5 px-4">
                         <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold border ${badge.classes}">
@@ -1276,7 +2018,7 @@
                         <div class="inline-flex items-center gap-1.5">
                             ${openLinkBtnTable}
                             <button type="button" onclick="openEditProjectModal('${proj.id}')" class="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-800 hover:bg-primary-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-semibold text-xs transition">
-                                ${proj.link ? 'Edit' : 'Attach Link'}
+                                Edit / Photo
                             </button>
                         </div>
                     </td>
@@ -1285,27 +2027,119 @@
             });
         }
 
-        // 10. Project Modal Controls (Add / Edit / Delete)
+        // 10. Image Compression & Upload Handling for Project Photos
+        function setModalImagePreview(src) {
+            const wrapper = document.getElementById('imagePreviewWrapper');
+            const img = document.getElementById('projImagePreview');
+            const removeBtn = document.getElementById('removePhotoBtn');
+
+            if (src) {
+                img.src = src;
+                wrapper.classList.remove('hidden');
+                removeBtn.classList.remove('hidden');
+            } else {
+                img.src = '';
+                wrapper.classList.add('hidden');
+                removeBtn.classList.add('hidden');
+            }
+        }
+
+        function clearProjectImage() {
+            currentModalImageBase64 = '';
+            document.getElementById('projImageFile').value = '';
+            document.getElementById('projImageUrl').value = '';
+            setModalImagePreview('');
+        }
+
+        document.getElementById('projImageFile').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                const img = new Image();
+                img.onload = function() {
+                    // Resize & compress image so it fits cleanly in LocalStorage
+                    const canvas = document.createElement('canvas');
+                    const maxWidth = 900;
+                    const scale = Math.min(1, maxWidth / img.width);
+                    canvas.width = img.width * scale;
+                    canvas.height = img.height * scale;
+
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+                    const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.8);
+                    currentModalImageBase64 = compressedDataUrl;
+                    document.getElementById('projImageUrl').value = '';
+                    setModalImagePreview(compressedDataUrl);
+                };
+                img.src = event.target.result;
+            };
+            reader.readAsDataURL(file);
+        });
+
+        document.getElementById('projImageUrl').addEventListener('input', function(e) {
+            const url = e.target.value.trim();
+            if (url) {
+                currentModalImageBase64 = '';
+                setModalImagePreview(url);
+            } else if (!currentModalImageBase64) {
+                setModalImagePreview('');
+            }
+        });
+
+        // 11. Lightbox Controls
+        function openImageLightbox(id) {
+            const proj = getProjects().find(p => p.id === id);
+            if (!proj || !proj.image) return;
+            document.getElementById('lightboxTitle').textContent = proj.name;
+            document.getElementById('lightboxTech').textContent = proj.tech;
+            document.getElementById('lightboxImg').src = proj.image;
+            document.getElementById('imagePreviewModal').classList.remove('hidden');
+        }
+
+        function closeImageLightbox() {
+            document.getElementById('imagePreviewModal').classList.add('hidden');
+            document.getElementById('lightboxImg').src = '';
+        }
+
+        // 12. Project Modal Controls (Add / Edit / Delete)
         function closeProjectModal() {
             document.getElementById('projectModal').classList.add('hidden');
         }
 
         function openAddProjectModal() {
-            document.getElementById('modalTitle').textContent = 'Add New Project';
+            document.getElementById('modalTitle').textContent = 'Add New Project & Photo';
             document.getElementById('projectForm').reset();
             document.getElementById('editProjectId').value = '';
+            clearProjectImage();
             document.getElementById('projectModal').classList.remove('hidden');
         }
 
         function openEditProjectModal(id) {
             const proj = getProjects().find(p => p.id === id);
             if (!proj) return;
-            document.getElementById('modalTitle').textContent = 'Edit Project & Link';
+            document.getElementById('modalTitle').textContent = 'Edit Project, Photo & Link';
             document.getElementById('editProjectId').value = proj.id;
             document.getElementById('projName').value = proj.name;
             document.getElementById('projCategory').value = proj.category;
             document.getElementById('projTech').value = proj.tech;
             document.getElementById('projLink').value = proj.link || '';
+            document.getElementById('projImageFile').value = '';
+
+            if (proj.image && proj.image.startsWith('data:')) {
+                currentModalImageBase64 = proj.image;
+                document.getElementById('projImageUrl').value = '';
+                setModalImagePreview(proj.image);
+            } else if (proj.image) {
+                currentModalImageBase64 = '';
+                document.getElementById('projImageUrl').value = proj.image;
+                setModalImagePreview(proj.image);
+            } else {
+                clearProjectImage();
+            }
+
             document.getElementById('projectModal').classList.remove('hidden');
         }
 
@@ -1324,6 +2158,8 @@
             const category = document.getElementById('projCategory').value;
             const tech = document.getElementById('projTech').value.trim();
             const link = document.getElementById('projLink').value.trim();
+            const imageUrl = document.getElementById('projImageUrl').value.trim();
+            const finalImage = currentModalImageBase64 || imageUrl || '';
 
             if (!name || !tech) return;
 
@@ -1331,16 +2167,20 @@
             if (editId) {
                 const idx = list.findIndex(p => p.id === editId);
                 if (idx !== -1) {
-                    list[idx] = { ...list[idx], name, category, tech, link };
+                    const resolvedImage = finalImage || generateTopicDashboardImage(editId);
+                    list[idx] = { ...list[idx], name, category, tech, image: resolvedImage, link };
                 }
-                showToast('Project updated');
+                showToast('Project & photo updated');
             } else {
+                const newId = 'p-' + Date.now();
+                const fallbackCategoryId = category === 'Excel' ? 'p-01' : (category === 'Power BI' ? 'p-03' : (category === 'MySQL' ? 'p-07' : 'p-09'));
                 list.push({
-                    id: 'p-' + Date.now(),
+                    id: newId,
                     num: list.length + 1,
                     name,
                     category,
                     tech,
+                    image: finalImage || generateTopicDashboardImage(fallbackCategoryId),
                     link
                 });
                 showToast('New project added');
@@ -1354,6 +2194,7 @@
             if (e.key === 'Escape') {
                 closeResumeModal();
                 closeProjectModal();
+                closeImageLightbox();
             }
         });
 
